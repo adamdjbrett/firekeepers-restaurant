@@ -1,5 +1,7 @@
 # FIREKEEPERS RESTAURANT
 
+[![Deploy to xmit](https://github.com/adamdjbrett/firekeepers-restaurant/actions/workflows/xmit-deploy.yml/badge.svg?branch=main)](https://github.com/adamdjbrett/firekeepers-restaurant/actions/workflows/xmit-deploy.yml)
+
 Built with JAMSTACK 11ty developed by Adam Dj Brett
 
 ---
@@ -84,7 +86,4 @@ Contact Me
 - add links to google maps done
 - disable reservations done
 
-
-
-
-
+Thanks to [xmit.co](https://xmit.co) for hosting.
