@@ -1,0 +1,705 @@
+---
+media:
+  input: public/img
+  output: "/img"
+content:
+- name: home
+  label: Home Page Content
+  type: file
+  path: content/index.md
+  fields:
+  - name: layout
+    label: Layout
+    type: string
+    hidden: true
+    default: home.njk
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: string
+  - name: image
+    label: Image
+    type: image
+  - name: header
+    label: Header Section
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: description
+      label: Description
+      type: string
+    - name: image
+      label: Image
+      type: image
+    - name: button1
+      label: Button 1
+      type: object
+      fields:
+      - name: text
+        label: Text
+        type: string
+      - name: url
+        label: URL
+        type: string
+    - name: button2
+      label: Button 2
+      type: object
+      fields:
+      - name: text
+        label: Text
+        type: string
+      - name: url
+        label: URL
+        type: string
+  - name: show_breakfast
+    label: Show Breakfast
+    type: boolean
+  - name: show_menu
+    label: Show Menu
+    type: boolean
+  - name: welcome
+    label: Welcome Section
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: image
+      label: Image
+      type: image
+    - name: description
+      label: Description
+      type: string
+    - name: text
+      label: Text
+      type: rich-text
+  - name: about
+    label: About Section
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: section
+      label: Section ID
+      type: string
+    - name: description
+      label: Description
+      type: string
+    - name: image
+      label: Image
+      type: image
+    - name: button
+      label: Button
+      type: object
+      fields:
+      - name: text
+        label: Text
+        type: string
+      - name: url
+        label: URL
+        type: string
+    - name: text
+      label: Text
+      type: rich-text
+- name: breakfast
+  label: Breakfast Page Content
+  type: file
+  path: content/menu/breakfast.md
+  fields:
+  - name: layout
+    label: Layout
+    type: string
+    hidden: true
+    default: breakfast.njk
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: string
+  - name: image
+    label: Image
+    type: image
+  - name: show_menu
+    label: Show Menu
+    type: boolean
+  - name: permalink
+    label: Permalink
+    type: string
+  - name: body
+    label: Content
+    type: rich-text
+- name: breakfast_data
+  label: Breakfast Menu Data
+  type: file
+  path: _data/breakfast.yaml
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: string
+  - name: button
+    label: Button
+    type: object
+    fields:
+    - name: text
+      label: Text
+      type: string
+    - name: url
+      label: URL
+      type: string
+  - name: menu
+    label: Menu Items
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: single_price
+      label: Enable Single Price
+      type: boolean
+      default: false
+    - name: price
+      label: Single Price
+      type: string
+    - name: image
+      label: Image
+      type: image
+    - name: description
+      label: Description
+      type: rich-text
+    - name: list_active
+      label: Enable List
+      type: boolean
+      default: false
+    - name: list
+      label: List Items
+      type: object
+      list: true
+      fields:
+      - name: text
+        label: Text
+        type: string
+      - name: price
+        label: Price
+        type: string
+      - name: variant
+        label: Variants
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Name
+          type: string
+        - name: price
+          label: Price
+          type: string
+    - name: option
+      label: Enable Option
+      type: boolean
+      default: false
+    - name: option_list
+      label: Option List
+      type: object
+      list: true
+      fields:
+      - name: text
+        label: Text
+        type: string
+      - name: price
+        label: Price
+        type: string
+- name: menu
+  label: Menu Page Content
+  type: file
+  path: content/menu/menu.md
+  fields:
+  - name: layout
+    label: Layout
+    type: string
+    hidden: true
+    default: menu.njk
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: string
+  - name: image
+    label: Image
+    type: image
+  - name: show_breakfast
+    label: Show Breakfast
+    type: boolean
+  - name: permalink
+    label: Permalink
+    type: string
+  - name: body
+    label: Content
+    type: rich-text
+- name: menu_data
+  label: Menu Data
+  type: file
+  path: _data/menus.yaml
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: string
+  - name: button
+    label: Button
+    type: object
+    fields:
+    - name: text
+      label: Text
+      type: string
+    - name: url
+      label: URL
+      type: string
+  - name: list
+    label: Menu Sections
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Section Title
+      type: string
+    - name: description
+      label: Section Description
+      type: string
+    - name: enable_image
+      label: Enable Section Image
+      type: boolean
+      default: false
+    - name: image
+      label: Section Image
+      type: image
+    - name: item
+      label: Menu Items
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: Item Name
+        type: string
+      - name: description
+        label: Item Description
+        type: string
+      - name: price
+        label: Item Price
+        type: string
+      - name: enable_option
+        label: Enable Options
+        type: boolean
+        default: false
+      - name: options
+        label: Item Options
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Option Name
+          type: string
+        - name: price
+          label: Option Price
+          type: string
+- name: about
+  label: About Page
+  type: file
+  path: content/page/about.md
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: string
+  - name: image
+    label: Image
+    type: image
+  - name: permalink
+    label: Permalink
+    type: string
+  - name: body
+    label: Body
+    type: rich-text
+- name: contact
+  label: Contact Page Content
+  type: file
+  path: content/contact.md
+  fields:
+  - name: layout
+    label: Layout
+    type: string
+    hidden: true
+    default: contact.njk
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: string
+  - name: image
+    label: Image
+    type: image
+  - name: form_title
+    label: Form Title
+    type: string
+  - name: button
+    label: Button Text
+    type: string
+  - name: map
+    label: Map Section
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: image
+      label: Image
+      type: image
+    - name: url
+      label: URL
+      type: string
+  - name: body
+    label: Content
+    type: rich-text
+- name: page-404
+  label: 404 Page Content
+  type: file
+  path: content/404.md
+  fields:
+  - name: title
+    label: Title
+    type: number
+  - name: description
+    label: Description
+    type: string
+  - name: permalink
+    label: Permalink
+    type: string
+  - name: body
+    label: Content
+    type: rich-text
+- name: metadata
+  label: Metadata
+  type: file
+  path: _data/metadata.yaml
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: string
+  - name: language
+    label: Language
+    type: string
+  - name: locale
+    label: Locale
+    type: string
+  - name: image
+    label: Image
+    type: image
+  - name: favicon
+    label: Favicon
+    type: image
+  - name: url
+    label: URL
+    type: string
+  - name: formspree_id
+    label: Formspree ID
+    type: string
+  - name: navbar
+    label: Navbar
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: icon
+      label: Icon
+      type: image
+    - name: list
+      label: Navigation Links
+      type: object
+      list: true
+      fields:
+      - name: nav
+        label: Navigation Text
+        type: string
+      - name: url
+        label: URL
+        type: string
+    - name: button1
+      label: Button 1
+      type: object
+      fields:
+      - name: text
+        label: Text
+        type: string
+      - name: url
+        label: URL
+        type: string
+    - name: button2
+      label: Button 2
+      type: object
+      fields:
+      - name: text
+        label: Text
+        type: string
+      - name: url
+        label: URL
+        type: string
+  - name: reservation_active
+    label: Reservation Active
+    type: boolean
+  - name: reservation
+    label: Reservation Section
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: section
+      label: Section ID
+      type: string
+    - name: image
+      label: Image
+      type: image
+    - name: text
+      label: Text
+      type: string
+    - name: button
+      label: Button Text
+      type: string
+    - name: form
+      label: Form Fields
+      type: object
+      fields:
+      - name: name
+        label: Name Field
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: icon
+          label: Icon
+          type: string
+      - name: phone
+        label: Phone Field
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: icon
+          label: Icon
+          type: string
+      - name: email
+        label: Email Field
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: icon
+          label: Icon
+          type: string
+      - name: date
+        label: Date Field
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: icon
+          label: Icon
+          type: string
+      - name: notes
+        label: Notes Field
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: icon
+          label: Icon
+          type: string
+  - name: contact
+    label: Contact Section
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: section
+      label: Section ID
+      type: string
+    - name: image
+      label: Image
+      type: image
+    - name: map_url
+      label: Map URL
+      type: string
+    - name: restaurant_name
+      label: Restaurant Name
+      type: string
+    - name: address
+      label: Address Field
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+      - name: text
+        label: Text
+        type: string
+    - name: email
+      label: Email Field
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+      - name: text
+        label: Text
+        type: string
+    - name: phone
+      label: Phone Field
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+      - name: text
+        label: Text
+        type: string
+      - name: url
+        label: URL
+        type: string
+    - name: hours
+      label: Opening Hours
+      type: object
+      fields:
+      - name: show
+        label: Show Hours
+        type: boolean
+      - name: title
+        label: Title
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+      - name: text
+        label: Hours List
+        type: object
+        list: true
+        fields:
+        - name: day
+          label: Day
+          type: string
+        - name: info
+          label: Info
+          type: string
+  - name: social
+    label: Social Links
+    type: object
+    fields:
+    - name: list
+      label: Social Links List
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+      - name: url
+        label: URL
+        type: string
+  - name: footer
+    label: Footer
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: icon
+      label: Icon
+      type: image
+    - name: nav
+      label: Footer Navigation
+      type: object
+      list: true
+      fields:
+      - name: nav
+        label: Navigation Text
+        type: string
+      - name: url
+        label: URL
+        type: string
+  - name: copyrights
+    label: Copyrights
+    type: string
+  - name: developer
+    label: Developer Info
+    type: object
+    fields:
+    - name: text
+      label: Text
+      type: string
+    - name: name
+      label: Name
+      type: string
+    - name: url
+      label: URL
+      type: string
+  - name: metasocial
+    label: Meta Social
+    type: object
+    fields:
+    - name: facebook
+      label: Facebook URL
+      type: string
+    - name: twitter
+      label: Twitter URL
+      type: string
+    - name: tweet
+      label: Tweet Text
+      type: string
+  - name: author
+    label: Author Info
+    type: object
+    fields:
+    - name: name
+      label: Name
+      type: string
+    - name: email
+      label: Email
+      type: string
+    - name: url
+      label: URL
+      type: string
