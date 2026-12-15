@@ -3,7 +3,7 @@ set -euo pipefail
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-site=https://www.firekeepers.info
+site=https://firekeepers.info
 
 check_url() {
   local url=$1 expected=$2 actual status
@@ -24,7 +24,7 @@ check_url() {
 }
 
 verify() {
-  check_url 'https://firekeepers.info/about/?check=deploy' "301 $site/about/?check=deploy" || return 1
+  check_url 'https://www.firekeepers.info/about/' "301 $site/about/" || return 1
   check_url "$site/admin" '301 https://app.pagescms.org/github/adamdjbrett/firekeepers-restaurant/main' || return 1
   check_url "$site/admin/" '301 https://app.pagescms.org/github/adamdjbrett/firekeepers-restaurant/main' || return 1
   check_url "$site/" '200 ' || return 1

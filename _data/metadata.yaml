@@ -4,7 +4,7 @@ language: en
 locale: en_US
 image: /img/logo.svg
 favicon: /img/logo.svg
-url: https://www.firekeepers.info
+url: https://firekeepers.info
 formspree_id: "https://formspree.io/f/{your_form_id}"
 
 navbar:
